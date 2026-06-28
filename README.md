@@ -1,56 +1,94 @@
-# Welcome to your Expo app 👋
+# 📱 Premium Expense Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A production-ready personal finance manager designed with a premium fintech UI/UX reminiscent of **CRED** and **Google Wallet**. Features glassmorphism, smooth animations, interactive data visualizer charts, customizable security locks, and a robust PostgreSQL/Express.js backend server.
 
-## Get started
+---
 
-1. Install dependencies
+## 🎨 Screen Showcase
 
-   ```bash
-   npm install
-   ```
+<p align="center">
+  <img src="assets/onboarding.png" width="30%" alt="Onboarding App Slide" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/budget.png" width="30%" alt="Budgets Progress Tracker" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/reports.png" width="30%" alt="Analytical Dashboard Reports" />
+</p>
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Key Features
 
-In the output, you'll find options to open the app in a
+* **Premium Glassmorphic UI**: High-fidelity dark mode layouts designed using predefined design systems.
+* **Onboarding & Auth Flow**: Interactive slider walks users through setup followed by Login, SignUp (with confirm validations), and Passcode recovery actions.
+* **Home Dashboard**: Dynamic summary showing net assets, monthly savings rates, category breakdowns, quick actions, and recent transaction feeds.
+* **Analytical Reports**: Fully interactive data charts including Category Expense allocations (Pie Chart) and Income vs Expense trends (Line/Bar charts) with PDF and CSV statement exporters.
+* **Budget Allocator**: Set target limits per category with progress indicators and remaining balance indicators.
+* **Passcode PIN Security Lock**: Opt-in numerical PIN screen covering the app on startup to secure financial records.
+* **Robust Express Server**: REST API backend utilizing PostgreSQL database tables for seamless state sync.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 💻 Tech Stack
 
-## Get a fresh project
+### Frontend Client
+* **Core**: React Native, TypeScript, Expo Router v56
+* **State Management**: Redux Toolkit (auth, settings slices)
+* **API Requests**: React Query (TanStack Query), Axios
+* **UI & Aesthetics**: React Native Paper, React Native SVG, React Native Chart Kit
+* **Forms & Validation**: React Hook Form
 
-When you're ready, run:
+### Backend Server & Database
+* **Server**: Node.js, Express.js
+* **Database**: PostgreSQL (relational tables for users, budgets, transactions, savings, and reminders)
+* **Authentication**: JWT token headers
 
+---
+
+## 🛠 Setup & Run Instructions
+
+### 1. Backend Server Setup
+Navigate into the `backend/` directory:
 ```bash
-npm run reset-project
+cd backend
+npm install
+```
+Configure your database credentials in the `backend/.env` file:
+```env
+PORT=5000
+DB_USER=postgres
+DB_HOST=localhost
+DB_NAME=expense_tracker
+DB_PASSWORD=your_postgres_password
+DB_PORT=5432
+JWT_SECRET=super_secret_jwt_key
+```
+Initialize the database tables:
+```bash
+psql -U postgres -f schema.sql
+```
+Start the local server:
+```bash
+npm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Frontend React Native App Setup
+Install dependencies in the root project folder:
+```bash
+npm install --legacy-peer-deps
+```
+Configure your emulator connection. If testing on Android emulator, start the Expo package manager:
+```bash
+npx expo start -c --android
+```
 
-### Other setup steps
+---
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## 🗄 Database Schema Description
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The application manages PostgreSQL tables structured as follows:
+* `users`: Auth user credentials, names, and photo assets.
+* `categories`: Master list of transaction categories (Food, Shopping, Salary, Investment).
+* `transactions`: Log details mapping type, amounts, payment channels (UPI, Cash, Cards), timestamps, locations, and tag arrays.
+* `budgets`: Custom monthly constraints per category linked to current expenditure.
+* `savings_goals`: Goal targets, saved ratios, deadlines, and accomplishments.
+* `notifications`: Reminders for bill payments and budget threshold alerts.
